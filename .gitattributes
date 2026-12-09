@@ -1,2 +1,0 @@
-# Exclude SQL schema files from GitHub Linguist language statistics
-*.sql linguist-detectable=false
