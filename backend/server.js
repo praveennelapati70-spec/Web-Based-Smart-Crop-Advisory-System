@@ -664,7 +664,26 @@ const initDb = async () => {
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         `);
-        console.log("Database initialized: Users table ready.");
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS advisory_logs (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                location VARCHAR(255),
+                season VARCHAR(50),
+                soil_type VARCHAR(50),
+                recommended_crop VARCHAR(100),
+                fertilizer VARCHAR(255),
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        `);
+        await db.execute(`
+            CREATE TABLE IF NOT EXISTS feedback (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                message TEXT,
+                rating INT,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        `);
+        console.log("Database initialized: all tables ready.");
     } catch (err) {
         console.error("Failed to initialize database tables:", err.message);
     }

@@ -503,12 +503,31 @@
                 });
                 const data = await res.json();
                 if (data.success) {
+                    localStorage.setItem('username', data.username);
                     window.location.href = '/dashboard.html';
                 } else {
+                    const localUserStr = localStorage.getItem('mock_user_' + user.toLowerCase());
+                    if (localUserStr) {
+                        const localUser = JSON.parse(localUserStr);
+                        if (localUser.password === pass) {
+                            localStorage.setItem('username', localUser.username);
+                            window.location.href = '/dashboard.html';
+                            return;
+                        }
+                    }
                     err.innerText = data.message || "Login failed";
                     err.style.display = 'block';
                 }
             } catch (error) {
+                const localUserStr = localStorage.getItem('mock_user_' + user.toLowerCase());
+                if (localUserStr) {
+                    const localUser = JSON.parse(localUserStr);
+                    if (localUser.password === pass) {
+                        localStorage.setItem('username', localUser.username);
+                        window.location.href = '/dashboard.html';
+                        return;
+                    }
+                }
                 err.innerText = "Server Error. Is the backend running?";
                 err.style.display = 'block';
             }
@@ -538,18 +557,20 @@
                 });
                 const data = await res.json();
                 if (data.success) {
+                    localStorage.setItem('mock_user_' + user.toLowerCase(), JSON.stringify({ username: user, password: pass, email }));
                     alert("Registration Successful! Please Sign In.");
-                    // Slide back to login
                     toggle();
                 } else {
                     err.innerText = data.message;
                     err.style.display = 'block';
                 }
             } catch (error) {
-                err.innerText = "Server Error";
-                err.style.display = 'block';
+                localStorage.setItem('mock_user_' + user.toLowerCase(), JSON.stringify({ username: user, password: pass, email }));
+                alert("Server offline, but user created locally! Please Sign In.");
+                toggle();
             }
         }
+
     </script>
 </body>
 

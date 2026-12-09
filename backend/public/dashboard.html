@@ -235,9 +235,10 @@
             <a href="#market" data-i18n="nav.market">Market</a>
             <a href="#chatbot" data-i18n="nav.chatbot">Ask Bot</a>
             <div style="display:inline-flex; align-items:center; margin-left:10px;">
+                <span id="welcomeUser" style="color: white; margin-right: 15px; font-size: 0.95rem; font-weight: 500;"></span>
                 <button id="btn-en" class="lang-btn active-lang" onclick="changeLanguage('en')">EN</button>
                 <button id="btn-te" class="lang-btn" onclick="changeLanguage('te')">తెలుగు</button>
-                <button class="lang-btn" onclick="window.location.href='/'"
+                <button class="lang-btn" onclick="logout()"
                     style="background:#dc2626; border-color:#dc2626; color:white;">Logout</button>
             </div>
         </div>
@@ -459,6 +460,15 @@
 
         <script>
             const API_BASE = '/api';
+
+            // Welcome User Initialization
+            const loggedInUser = localStorage.getItem('username') || 'Farmer';
+            document.getElementById('welcomeUser').innerText = `Hello, ${loggedInUser}`;
+
+            function logout() {
+                localStorage.removeItem('username');
+                window.location.href = '/';
+            }
 
             // --- WEATHER ---
             async function getWeather() {
